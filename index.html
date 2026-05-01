@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>69 CLUB | Reliable Rewards</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #ff5722; /* Trusted Orange */
+            --primary-soft: #fff0eb;
+            --success: #00c853;
+            --bg: #f5f7f9;
+            --white: #ffffff;
+            --text-main: #1c1e21;
+            --text-sub: #65676b;
+            --border: #e4e6eb;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; font-family: 'Inter', sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text-main); overflow: hidden; height: 100vh; }
+        .hidden { display: none !important; }
+
+        /* --- ✨ PREMIUM ANIMATIONS --- */
+        @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+        /* --- 🎨 DISCIPLINED CSS LOGOS --- */
+        .icon-ui { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; position: relative; }
+        
+        /* Withdraw Icon */
+        .ic-withdraw { background: var(--primary-soft); }
+        .draw-wallet { width: 22px; height: 16px; border: 2px solid var(--primary); border-radius: 3px; position: relative; }
+        .draw-wallet::after { content: ''; position: absolute; right: -3px; top: 4px; width: 7px; height: 5px; background: var(--primary); border-radius: 2px; }
+
+        /* Refer Icon */
+        .ic-refer { background: #e8f5e9; }
+        .draw-user { width: 14px; height: 14px; border: 2px solid var(--success); border-radius: 50%; position: relative; }
+        .draw-user::after { content: ''; position: absolute; bottom: -12px; left: -4px; width: 22px; height: 8px; border: 2px solid var(--success); border-radius: 10px 10px 0 0; }
+        .plus-sign { position: absolute; top: 8px; right: 8px; color: var(--success); font-weight: 800; font-size: 14px; }
+
+        /* Account Icon */
+        .ic-acc { background: #e3f2fd; }
+        .draw-profile { width: 20px; height: 20px; border: 2px solid #2196f3; border-radius: 50%; position: relative; background: #fff; }
+        .draw-profile::inner { content: ''; position: absolute; inset: 4px; border: 2px solid #2196f3; border-radius: 50%; }
+
+        /* --- 📝 SIGNUP PAGE --- */
+        #auth-page {
+            height: 100vh; background: var(--white); display: flex; flex-direction: column;
+            padding: 40px; justify-content: center; animation: fadeIn 0.8s ease;
+        }
+        .brand-box { width: 70px; height: 70px; background: var(--primary); border-radius: 20px; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 32px; font-weight: 800; box-shadow: 0 10px 20px rgba(255,87,34,0.2); }
+        .auth-h { font-size: 26px; font-weight: 800; margin: 0; text-align: center; color: #000; }
+        .auth-p { color: var(--text-sub); font-size: 14px; text-align: center; margin-bottom: 40px; margin-top: 5px; }
+
+        .form-box { margin-bottom: 20px; }
+        .form-box label { display: block; font-size: 11px; font-weight: 700; color: var(--text-sub); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        input {
+            width: 100%; padding: 18px; border-radius: 14px; border: 1.5px solid var(--border);
+            background: #fafafa; font-size: 16px; transition: 0.3s; color: #000;
+        }
+        input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .input-error { border-color: #d32f2f !important; animation: shake 0.3s; }
+
+        .btn-full {
+            width: 100%; padding: 18px; background: var(--primary); color: #fff;
+            border: none; border-radius: 14px; font-size: 16px; font-weight: 700;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 8px 20px rgba(255,87,34,0.3);
+        }
+        .btn-full:active { transform: scale(0.97); }
+
+        /* --- 📱 DASHBOARD --- */
+        .app-shell { height: 100vh; display: flex; flex-direction: column; }
+        .scroll-v { flex: 1; overflow-y: auto; padding-bottom: 100px; animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+        .wallet-banner { background: var(--white); padding: 50px 20px; text-align: center; border-bottom: 1px solid var(--border); }
+        .banner-label { font-size: 11px; font-weight: 700; color: var(--text-sub); letter-spacing: 2px; }
+        .banner-bal { font-size: 55px; font-weight: 800; color: var(--text-main); margin: 5px 0; }
+
+        .quick-nav { display: flex; gap: 15px; padding: 0 20px; margin-top: -35px; }
+        .nav-card { 
+            flex: 1; background: var(--white); padding: 20px 10px; border-radius: 20px; 
+            border: none; box-shadow: 0 10px 25px rgba(0,0,0,0.06); cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .nav-card span { font-size: 12px; font-weight: 700; color: var(--text-main); }
+
+        /* MISSION SECTION */
+        .mission-header { padding: 40px 24px 15px; font-size: 16px; font-weight: 800; color: #000; }
+        .task-row {
+            background: var(--white); margin: 0 20px 12px; padding: 20px; border-radius: 20px; 
+            display: flex; align-items: center; border: 1px solid var(--border);
+        }
+        .task-body { flex: 1; }
+        .task-body b { font-size: 14px; display: block; color: var(--text-main); }
+        .task-body span { font-size: 12px; color: var(--success); font-weight: 700; }
+        .btn-claim { background: var(--text-main); color: #fff; border: none; padding: 10px 20px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+        /* --- ⚓ BOTTOM NAVIGATION --- */
+        .footer-nav {
+            position: fixed; bottom: 0; width: 100%; background: #fff;
+            display: flex; justify-content: space-around; padding: 15px 10px 30px;
+            border-top: 1px solid var(--border);
+        }
+        .foot-item { color: #bdbdbd; text-align: center; cursor: pointer; transition: 0.3s; flex: 1; }
+        .foot-item.active { color: var(--primary); }
+        .ic-dot { width: 22px; height: 22px; border: 2.5px solid currentColor; border-radius: 7px; margin: 0 auto 5px; }
+        .foot-item.active .ic-dot { background: var(--primary); border-color: var(--primary); }
+        .foot-item b { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- 💬 NOTICE MODAL --- */
+        #modal-box { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 30px; }
+        .modal-ui { background: #fff; padding: 40px 25px; border-radius: 28px; text-align: center; width: 100%; max-width: 380px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .modal-ui h3 { margin: 0 0 10px 0; font-size: 20px; color: var(--primary); }
+        .modal-ui p { font-size: 14px; color: var(--text-sub); line-height: 1.6; margin-bottom: 30px; }
+        
+        /* Specific Link Display Style */
+        .link-text { word-break: break-all; font-size: 13px !important; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-page">
+        <div class="brand-box">69</div>
+        <h1 class="auth-h">Partner Login</h1>
+        <p class="auth-p">Enter official details to claim your joining bonus.</p>
+        <div class="form-box">
+            <label>Legal Full Name</label>
+            <input type="text" id="user-n" placeholder="e.g. Rahul Sharma">
+        </div>
+        <div class="form-box">
+            <label>WhatsApp Number (10 Digits)</label>
+            <input type="tel" id="user-p" placeholder="98XXXXXXXX" maxlength="10">
+        </div>
+        <button class="btn-full" onclick="validateAndLogin()">Login & Claim ₹120</button>
+    </div>
+
+    <div id="main-app" class="hidden app-shell">
+        <div class="scroll-v">
+            
+            <div id="v-home">
+                <div class="wallet-banner">
+                    <div class="banner-label">TOTAL EARNINGS</div>
+                    <div class="banner-bal">₹<span id="display-bal">0</span></div>
+                    <div style="font-size:12px; color:var(--success); font-weight:700;">✓ Account Verified & Secured</div>
+                </div>
+                <div class="quick-nav">
+                    <button class="nav-card" onclick="handleWithdrawClick()">
+                        <div class="icon-ui ic-withdraw"><div class="shape-wallet draw-wallet"></div></div>
+                        <span>Withdraw</span>
+                    </button>
+                    <button class="nav-card" onclick="tab('refer')">
+                        <div class="icon-ui ic-refer"><div class="draw-user"></div><div class="plus-sign">+</div></div>
+                        <span>Invite</span>
+                    </button>
+                    <button class="nav-card" onclick="tab('acc')">
+                        <div class="icon-ui ic-acc"><div class="draw-profile"></div></div>
+                        <span>Profile</span>
+                    </button>
+                </div>
+                <div class="mission-header">Daily High-Paying Missions</div>
+                <div id="mission-container"></div>
+            </div>
+
+            <div id="v-refer" class="hidden" style="padding:20px;">
+                <div class="wallet-banner" style="border:1px solid var(--border); border-radius:25px; margin-top:20px;">
+                    <div class="icon-ui ic-refer" style="margin:0 auto 20px; width:60px; height:60px; transform:scale(1.3);"><div class="draw-user"></div><div class="plus-sign">+</div></div>
+                    <h2 style="margin:0;">Invite & Unlock</h2>
+                    <p style="font-size:13px; color:var(--text-sub); padding:0 20px;">To maintain community quality, invite 8 more friends to unlock your first withdrawal.</p>
+                    
+                    <div id="copy-box" class="link-text" style="background:var(--bg); padding:18px; border-radius:15px; border:1.5px dashed var(--primary); color:var(--primary); font-weight:800; margin:25px 0;">
+                        https://loots55-cpu.github.io/flootfree/
+                    </div>
+                    
+                    <button class="btn-full" onclick="copyAction()">Copy My Link</button>
+                </div>
+            </div>
+
+            <div id="v-acc" class="hidden" style="padding:20px;">
+                <div class="task-row" style="display:block; text-align:center; padding:40px 20px;">
+                    <div class="icon-ui ic-acc" style="margin:0 auto 20px; width:80px; height:80px; transform:scale(1.5);"><div class="draw-profile"></div></div>
+                    <h2 id="me-name" style="margin:0; font-weight:800;">USER</h2>
+                    <p style="font-size:12px; color:var(--text-sub);">Elite Member #<span id="me-id">0000</span></p>
+                    <hr style="border:0; border-top:1px solid #eee; margin:30px 0;">
+                    <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:15px;"><span>Mission Progress</span><span id="stat-task" style="color:var(--primary); font-weight:800;">0/8</span></div>
+                </div>
+                <button class="btn-full" style="background:#eee; color:#d32f2f; box-shadow:none; margin-top:20px;" onclick="location.reload()">Terminate Session</button>
+            </div>
+        </div>
+
+        <nav class="footer-nav">
+            <div class="foot-item active" id="t-home" onclick="tab('home')"><div class="ic-dot"></div><b>Missions</b></div>
+            <div class="foot-item" id="t-refer" onclick="tab('refer')"><div class="ic-dot"></div><b>Refer</b></div>
+            <div class="foot-item" id="t-acc" onclick="tab('acc')"><div class="ic-dot"></div><b>Me</b></div>
+        </nav>
+    </div>
+
+    <div id="modal-box" class="hidden">
+        <div class="modal-ui">
+            <h3 id="m-title">Notice</h3>
+            <p id="m-body"></p>
+            <button class="btn-full" onclick="closeM()">Understood</button>
+        </div>
+    </div>
+
+    <script>
+        let curBal = 0;
+        let tasksDone = 0;
+        const myInviteLink = "https://loots55-cpu.github.io/flootfree/";
+        const links = ["https://t.me/+oU-QbbREjx81NzE1", "https://t.me/+PKqs7oM1XA05M2Vl", "https://t.me/+r72-luRvSXUyOTA9", "https://t.me/+0kOI-4T16pRkNDM1", "https://t.me/+OTUi0sTq9iE1N2Q9", "https://t.me/+IyBMvFx76CVlY2I1", "https://t.me/addlist/arDUJy-LVjM5ZjJl", "https://t.me/+HmV3Hjuqd4s0ZmFl"];
+
+        function validateAndLogin() {
+            const name = document.getElementById('user-n');
+            const phone = document.getElementById('user-p');
+            if(name.value.length < 3) {
+                name.classList.add('input-error');
+                showNotice("Invalid Name", "Please enter your full legal name.");
+                setTimeout(() => name.classList.remove('input-error'), 1000);
+                return;
+            }
+            if(phone.value.length < 10 || isNaN(phone.value)) {
+                phone.classList.add('input-error');
+                showNotice("Invalid Number", "Kripya sahi 10-digit number dalein.");
+                setTimeout(() => phone.classList.remove('input-error'), 1000);
+                return;
+            }
+            curBal = Math.floor(Math.random() * 101) + 120;
+            document.getElementById('display-bal').innerText = curBal;
+            document.getElementById('me-name').innerText = name.value.toUpperCase();
+            document.getElementById('me-id').innerText = Math.floor(Math.random()*9000)+1000;
+            document.getElementById('auth-page').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            initMissions();
+        }
+
+        function initMissions() {
+            const box = document.getElementById('mission-container');
+            links.forEach((url, i) => {
+                const div = document.createElement('div');
+                div.className = 'task-row';
+                div.innerHTML = `<div class="task-body"><b>Partner Mission #${i+1}</b><span>Reward: +₹50.00</span></div><button class="btn-claim" id="mbtn-${i}" onclick="runMission('${url}', ${i})">JOIN</button>`;
+                box.appendChild(div);
+            });
+        }
+
+        function runMission(url, id) {
+            window.open(url, '_blank');
+            const btn = document.getElementById(`mbtn-${id}`);
+            btn.innerText = "..."; btn.disabled = true;
+            setTimeout(() => {
+                btn.innerText = "Claimed"; btn.style.background = "#eee"; btn.style.color = "#aaa";
+                curBal += 50; tasksDone++;
+                document.getElementById('display-bal').innerText = curBal;
+                document.getElementById('stat-task').innerText = `${tasksDone}/8`;
+            }, 2500);
+        }
+
+        function tab(t) {
+            document.getElementById('v-home').classList.add('hidden');
+            document.getElementById('v-refer').classList.add('hidden');
+            document.getElementById('v-acc').classList.add('hidden');
+            document.getElementById('v-' + t).classList.remove('hidden');
+            document.querySelectorAll('.foot-item').forEach(i => i.classList.remove('active'));
+            document.getElementById('t-' + t).classList.add('active');
+        }
+
+        function handleWithdrawClick() {
+            if(tasksDone < 8) {
+                showNotice("Missions Pending", "Withdrawal ke liye sabhi 8 missions pura karein.");
+            } else {
+                tab('refer');
+                showNotice("Verification Required", "Sabhi missions pure ho gaye! Ab withdraw ke liye apne link se 8 friends join karwayein.");
+            }
+        }
+
+        function copyAction() {
+            const el = document.createElement('textarea'); 
+            el.value = myInviteLink;
+            document.body.appendChild(el); 
+            el.select(); 
+            document.execCommand('copy'); 
+            document.body.removeChild(el);
+            alert("Invite Link Copied!");
+        }
+
+        function showNotice(t, b) {
+            document.getElementById('m-title').innerText = t;
+            document.getElementById('m-body').innerText = b;
+            document.getElementById('modal-box').classList.remove('hidden');
+        }
+        function closeM() { document.getElementById('modal-box').classList.add('hidden'); }
+    </script>
+</body>
+</html>
+
